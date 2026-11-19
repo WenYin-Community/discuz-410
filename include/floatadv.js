@@ -6,10 +6,26 @@
 var delta=0.15;
 var collection;
 var closeB=false;
+function parsePosition(value) {
+	if(typeof(value)!='string') {
+		return value;
+	}
+	var expression=value.replace(/\s+/g,'');
+	var match=/^document\.body\.(clientWidth|clientHeight)([+-])(\d+)$/.exec(expression);
+	if(match) {
+		var base=match[1]=='clientWidth' ? document.body.clientWidth : document.body.clientHeight;
+		var offset=parseInt(match[3],10);
+		return match[2]=='-' ? base-offset : base+offset;
+	}
+	if(/^-?\d+$/.test(expression)) {
+		return parseInt(expression,10) || 0;
+	}
+	return 0;
+}
 function floaters() {
 	this.items = [];
 	this.addItem = function(id,x,y,content)	{
-		document.write('<div id='+id+' style="z-index: 10; position: absolute; width:'+(document.body.clientWidth-(typeof(x)=='string' ? eval(x) : x)*2)+'px; left:'+(typeof(x)=='string' ? eval(x) : x)+';top:'+(typeof(y)=='string'? eval(y) : y)+'">'+content+'</div>');
+		document.write('<div id='+id+' style="z-index: 10; position: absolute; width:'+(document.body.clientWidth-parsePosition(x)*2)+'px; left:'+parsePosition(x)+';top:'+parsePosition(y)+'">'+content+'</div>');
 		var newItem={};
 		newItem.object=document.getElementById(id);
 		newItem.x=x;
@@ -30,8 +46,8 @@ function play() {
 	}
 	for(var i=0;i<collection.length;i++) {
 		var followObj=collection[i].object;
-		var followObj_x=(typeof(collection[i].x)=='string'?eval(collection[i].x):collection[i].x);
-		var followObj_y=(typeof(collection[i].y)=='string'?eval(collection[i].y):collection[i].y);
+		var followObj_x=parsePosition(collection[i].x);
+		var followObj_y=parsePosition(collection[i].y);
 		if(followObj.offsetLeft!=(document.body.scrollLeft+followObj_x)) {
 			var dx=(document.body.scrollLeft+followObj_x-followObj.offsetLeft)*delta;
 			dx=(dx>0?1:-1)*Math.ceil(Math.abs(dx));

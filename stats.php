@@ -679,7 +679,7 @@ if(empty($type)) {
 
 		$query = $db->query("SELECT fid, fup, type, name, inheritedmod FROM {$tablepre}forums WHERE status>'0' ORDER BY type, displayorder");
 		while($forum = $db->fetch_array($query)) {
-			$forum['moderators'] = count($moderators[$forum['fid']]);
+			$forum['moderators'] = isset($moderators[$forum['fid']]) ? count($moderators[$forum['fid']]) : 0;
 			switch($forum['type']) {
 				case 'group':
 					$categories[$forum['fid']] = $forum;

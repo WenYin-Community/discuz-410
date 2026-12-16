@@ -9,7 +9,9 @@
 	$Date: 2006/03/23 02:45:00 $
 */
 
-define('CURSCRIPT', 'viewthread');
+if(!defined('CURSCRIPT')) {
+	define('CURSCRIPT', 'viewthread');
+}
 
 require_once './include/common.inc.php';
 require_once DISCUZ_ROOT.'./include/forum.func.php';

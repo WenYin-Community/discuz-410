@@ -1,4 +1,4 @@
-# Discuz! 4.1.2 - Agent Guide
+# Discuz! 4.1.3 - Agent Guide
 
 ## Project Overview
 

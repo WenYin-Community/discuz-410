@@ -2,6 +2,18 @@
 
 本项目是 Discuz! 4.1.0 的社区维护分支。本文件记录本分支的版本变更。
 
+## [4.1.3] - 2026-12-16
+
+### 修复
+
+- 修复 `viewthread.php` 重复定义 `CURSCRIPT`：经 `redirect.php` 跳转访问主题时，PHP 8.5 会记录 `Constant CURSCRIPT already defined` 警告（PHP 9 将变为错误）。改为仅在常量未定义时定义，消除约 28 万条、占运行日志 48% 的告警。
+- 修复 `stats.php` 团队统计在版块没有版主时的 `count(null)` TypeError：PHP 8 下会导致统计页 Fatal（约 7.2 万次，每次附带 4 行堆栈）。空版主列表现在按 0 处理。
+- 修复浮动广告脚本 `include/floatadv.js` 使用 `eval` 解析坐标的问题，改为不依赖 `eval` 的安全解析，兼容站点 CSP。
+
+### 文档
+
+- 新增 `docs/spam-maintenance.md` 垃圾词库维护手册。
+
 ## [4.1.2] - 2026-10-19
 
 ### 安全加固

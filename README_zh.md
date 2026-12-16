@@ -1,4 +1,4 @@
-# Discuz! 4.1.2（社区维护分支）
+# Discuz! 4.1.3（社区维护分支）
 
 [English](README.md)
 
@@ -7,6 +7,7 @@
 
 ## 当前维护分支状态
 
+- **4.1.3（2026-12-16）**：稳定性修复 —— 消除 `CURSCRIPT` 重复定义告警（PHP 8.5，PHP 9 将变为错误）、修复团队统计无版主时的 `count(null)` 致命错误、浮动广告坐标解析移除 `eval` 以兼容 CSP（详见 `CHANGELOG.md`）。
 - **4.1.2（2026-10-19）**：安全加固 —— 修复数组派生的 `IN()` 子句 SQL 注入、多处 XSS（后台框架页、附件名、公告）、强制 CSRF 校验、附件扩展名白名单、数据库错误不再向非管理员回显 SQL、从请求输入中剔除身份变量、Cookie 增加 HttpOnly、令牌改用 CSPRNG、凭据比较改为恒定时间（详见 `CHANGELOG.md`）。
 - **4.1.1（2026-10-19）**：完成 PHP 8.4+ 兼容性收尾；移除三个已停服的集成 —— 奇虎搜索、支付宝支付与交易帖功能（详见 `CHANGELOG.md`）。发布包不含运行数据（`config.inc.php`、`forumdata/cache/`、日志、`attachments/`）。
 - 已完成 **PHP 8.4+ 兼容改造**（详见 `php84-upgrade-report.md`）

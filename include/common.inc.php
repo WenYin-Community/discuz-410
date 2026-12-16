@@ -98,6 +98,12 @@ if(!is_array($_DCACHE['settings'])) {
 }
 @extract($_DCACHE['settings'], EXTR_SKIP);
 
+// Keep the displayed version in sync with the code even when cache_settings.php is stale.
+if(file_exists(DISCUZ_ROOT.'./discuz_version.php')) {
+	require_once DISCUZ_ROOT.'./discuz_version.php';
+	$version = DISCUZ_VERSION;
+}
+
 if($gzipcompress && function_exists('ob_gzhandler') && CURSCRIPT != 'wap') {
 	ob_start('ob_gzhandler');
 } else {

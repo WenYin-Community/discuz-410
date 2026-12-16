@@ -13,12 +13,7 @@ if(!defined('IN_DISCUZ') || !isset($PHP_SELF) || !preg_match("/[\/\\\\]admincp\.
         exit('Access Denied');
 }
 
-if(file_exists(DISCUZ_ROOT.'./install.php')) {
-	@unlink(DISCUZ_ROOT.'./install.php');
-	if(file_exists(DISCUZ_ROOT.'./install.php')) {
-		dexit('Please delete install.php via FTP!');
-	}
-}
+$installfileexists = file_exists(DISCUZ_ROOT.'./install.php');
 
 require_once DISCUZ_ROOT.'./discuz_version.php';
 require_once DISCUZ_ROOT.'./include/attachment.func.php';
@@ -155,6 +150,10 @@ if($adminid == 1) {
 }	
 
 cpheader();
+
+if($installfileexists) {
+	echo '<table cellspacing="'.INNERBORDERWIDTH.'" cellpadding="0" width="85%" align="center" class="tableborder"><tr><td><table border="0" cellspacing="0" cellpadding="'.TABLESPACE.'" width="100%"><tr class="header"><td>'.$lang['home'].'</td></tr><tr bgcolor="'.ALTBG1.'"><td class="smalltxt"><b><font color="red">'.$lang['home_install_notice'].'</font></b></td></tr></table></td></tr></table><br>';
+}
 
 ?>
 <span class="outertxt">

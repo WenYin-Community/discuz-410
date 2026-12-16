@@ -7,7 +7,7 @@
 
 ## 当前维护分支状态
 
-- **4.1.3（2026-12-16）**：稳定性修复 —— 消除 `CURSCRIPT` 重复定义告警（PHP 8.5，PHP 9 将变为错误）、修复团队统计无版主时的 `count(null)` 致命错误、浮动广告坐标解析移除 `eval` 以兼容 CSP（详见 `CHANGELOG.md`）。
+- **4.1.3（2026-12-16）**：稳定性修复 —— 消除 `CURSCRIPT` 重复定义告警（PHP 8.5，PHP 9 将变为错误）、修复团队统计无版主时的 `count(null)` 致命错误、浮动广告坐标解析移除 `eval` 以兼容 CSP、修复界面版本号同步，并恢复适配 PHP 8.5 的 `install.php` 安装向导（安装后提示手动删除，详见 `CHANGELOG.md`）。
 - **4.1.2（2026-10-19）**：安全加固 —— 修复数组派生的 `IN()` 子句 SQL 注入、多处 XSS（后台框架页、附件名、公告）、强制 CSRF 校验、附件扩展名白名单、数据库错误不再向非管理员回显 SQL、从请求输入中剔除身份变量、Cookie 增加 HttpOnly、令牌改用 CSPRNG、凭据比较改为恒定时间（详见 `CHANGELOG.md`）。
 - **4.1.1（2026-10-19）**：完成 PHP 8.4+ 兼容性收尾；移除三个已停服的集成 —— 奇虎搜索、支付宝支付与交易帖功能（详见 `CHANGELOG.md`）。发布包不含运行数据（`config.inc.php`、`forumdata/cache/`、日志、`attachments/`）。
 - 已完成 **PHP 8.4+ 兼容改造**（详见 `php84-upgrade-report.md`）
@@ -73,26 +73,19 @@
 
 ## 安装步骤
 
-1. 导入数据库结构
+1. 上传完整代码包到 Web 目录
+
+2. 设置可写目录权限
    ```bash
-   mysql -u root -p your_database < install/discuz.sql
+   mkdir -p attachments customavatars forumdata
+   chmod -R 777 attachments customavatars forumdata
    ```
+   `attachments/`、`forumdata/cache/`、`forumdata/templates/` 不存在时安装器会自动创建。
 
-2. 配置 `config.inc.php` 数据库连接
-   ```php
-   $dbhost = '127.0.0.1';
-   $dbuser = 'your_user';
-   $dbpw   = 'your_password';
-   $dbname = 'your_database';
-   $tablepre = 'cdb_';
-   ```
+3. 浏览器访问 `install.php`，按向导填写数据库连接信息与管理员账号
 
-3. 设置可写目录权限
-   ```bash
-   chmod -R 777 attachments/ forumdata/
-   ```
-
-4. 浏览器访问 `install/` 完成安装初始化
+4. 安装完成后立即删除 `install.php`
+   安装器会生成 `config.inc.php`；如果目录不可写，可参照 `config.inc.php.dist` 手动创建。
 
 5. 访问 `admincp.php` 进入后台
 
@@ -118,6 +111,8 @@
 ├── plugins/                # 插件目录
 ├── wap/                    # WAP 界面
 ├── archiver/               # 纯文本归档
+├── install.php             # 安装向导
+├── config.inc.php.dist     # 配置模板（安装器据此生成 config.inc.php）
 └── install/discuz.sql      # 数据库结构
 ```
 

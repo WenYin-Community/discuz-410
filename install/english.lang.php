@@ -106,6 +106,7 @@ $lang = array
 	'install_abort' => 'Invalid settings or server environment, installation aborted, please read documents about this.',
 	'install_process' => 'Finished checking environment, please continue to finish installation.',
 	'install_succeed' => 'Congratulations, Discuz! installed successfully!',
+	'install_delete_note' => 'Security notice: installation is complete. Delete install.php from the forum root immediately to prevent others from reinstalling and wiping your data!',
 	'goto_forum' => 'Click here to visit your board',
 
 	'init_credits_karma' => 'Karma',

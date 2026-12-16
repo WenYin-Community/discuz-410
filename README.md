@@ -7,7 +7,7 @@ This repository is a community-maintained fork under the MIT license, updated fo
 
 ## Current Fork Status
 
-- **4.1.3 (2026-12-16)**: Stability fixes — duplicate `CURSCRIPT` definition warning (PHP 8.5, error in PHP 9), `count(null)` fatal in team statistics, and CSP-safe floating-ad coordinate parsing without `eval` (see `CHANGELOG.md`).
+- **4.1.3 (2026-12-16)**: Stability fixes — duplicate `CURSCRIPT` definition warning (PHP 8.5, error in PHP 9), `count(null)` fatal in team statistics, CSP-safe floating-ad coordinate parsing without `eval`, synchronized UI version display, and a restored PHP 8.5-compatible `install.php` wizard with manual-delete reminder (see `CHANGELOG.md`).
 - **4.1.2 (2026-10-19)**: Security hardening — SQL injection in array-derived `IN()` clauses, several XSS sinks (admin frameset, attachment names, announcements), CSRF enforcement, attachment extension allowlist, SQL details hidden from non-admins, identity keys stripped from request input, HttpOnly cookies, CSPRNG tokens and constant-time credential comparison (see `CHANGELOG.md`).
 - **4.1.1 (2026-10-19)**: PHP 8.4+ compatibility hardening completed; removed three defunct integrations — Qihoo search, Alipay payment and trade threads (see `CHANGELOG.md`). The release package excludes runtime data (`config.inc.php`, `forumdata/cache/`, logs, `attachments/`).
 - **PHP 8.4+ compatibility upgrade completed** (see `php84-upgrade-report.md`)
@@ -73,28 +73,21 @@ Note: Older versions (such as PHP 7.4) may still run, but primary validation in 
 
 ## Installation
 
-1. Import database schema
+1. Upload the full code package to your web root
+
+2. Set writable permissions
    ```bash
-   mysql -u root -p your_database < install/discuz.sql
+   mkdir -p attachments customavatars forumdata
+   chmod -R 777 attachments customavatars forumdata
    ```
+   `attachments/`, `forumdata/cache/` and `forumdata/templates/` are created by the installer when missing.
 
-2. Configure `config.inc.php`
-   ```php
-   $dbhost = '127.0.0.1';
-   $dbuser = 'your_user';
-   $dbpw   = 'your_password';
-   $dbname = 'your_database';
-   $tablepre = 'cdb_';
-   ```
+3. Open `install.php` in your browser and follow the wizard to enter database and administrator details
 
-3. Set writable permissions
-   ```bash
-   chmod -R 777 attachments/ forumdata/
-   ```
+4. Delete `install.php` immediately after installation
+   The installer generates `config.inc.php`; if the directory is not writable, create it manually from `config.inc.php.dist`.
 
-4. Open `install/` in browser for initial setup
-
-5. Open `admincp.php` for administration
+5. Open `admincp.php` to enter the admin panel
 
 ## Project Layout
 
@@ -118,6 +111,8 @@ Note: Older versions (such as PHP 7.4) may still run, but primary validation in 
 ├── plugins/                # plugin directory
 ├── wap/                    # WAP interface
 ├── archiver/               # text archive
+├── install.php             # installation wizard
+├── config.inc.php.dist     # configuration template (installer generates config.inc.php)
 └── install/discuz.sql      # DB schema
 ```
 

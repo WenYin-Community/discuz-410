@@ -97,6 +97,7 @@ $lang = array
 
 	'home' => '首页',
 	'home_welcome_to' => '欢迎来到',
+	'home_install_notice' => '安全提示：论坛根目录下的 install.php 仍存在，请立即删除该文件，以免他人重新安装并清空数据！',
 	'home_onlines' => '系统设置在线用户 - 斜体字表示尚未通过密码验证',
 	'home_onlines_errors' => '错误次数',
 	'home_online_regip' => '注册 IP',

@@ -9,6 +9,13 @@
 - 修复 `viewthread.php` 重复定义 `CURSCRIPT`：经 `redirect.php` 跳转访问主题时，PHP 8.5 会记录 `Constant CURSCRIPT already defined` 警告（PHP 9 将变为错误）。改为仅在常量未定义时定义，消除约 28 万条、占运行日志 48% 的告警。
 - 修复 `stats.php` 团队统计在版块没有版主时的 `count(null)` TypeError：PHP 8 下会导致统计页 Fatal（约 7.2 万次，每次附带 4 行堆栈）。空版主列表现在按 0 处理。
 - 修复浮动广告脚本 `include/floatadv.js` 使用 `eval` 解析坐标的问题，改为不依赖 `eval` 的安全解析，兼容站点 CSP。
+- 修复界面版本号显示：`include/common.inc.php` 现在始终从 `discuz_version.php` 同步 `$version`，不再受 `cache_settings.php` 中旧版本号影响。
+
+### 安装向导
+
+- 从 Discuz! 4.1.0 SC UTF-8 原版移植 `install.php`，并完成 PHP 8.5 兼容改造：支持语言选择、数据库配置、环境检查、管理员创建与 `install/discuz.sql` 导入。
+- 新增 `config.inc.php.dist` 配置模板，安装器自动生成 `config.inc.php`；生成文件已加入 `.gitignore`。
+- 取消安装完成后的自动删除逻辑：安装成功页和后台首页显示安全提醒，要求用户手动删除 `install.php`。
 
 ### 文档
 

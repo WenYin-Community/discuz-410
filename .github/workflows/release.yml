@@ -83,12 +83,16 @@ jobs:
         run: |
           VERSION="${{ steps.ver.outputs.version }}"
           LISTING="$(tar -tzf "dist/discuz-${VERSION}.tar.gz")"
-          for bad in "./forumdata/cache/" "./forumdata/templates/" "./.git/" "./config.inc.php" "./dist/"; do
+          for bad in "./forumdata/cache/" "./forumdata/templates/" "./.git/" "./dist/"; do
             if echo "$LISTING" | grep -qF "$bad"; then
               echo "交付包不应包含: $bad" >&2
               exit 1
             fi
           done
+          if echo "$LISTING" | grep -qxF "./config.inc.php"; then
+            echo "交付包不应包含: ./config.inc.php" >&2
+            exit 1
+          fi
           echo "排除规则校验通过"
 
       - name: Publish release

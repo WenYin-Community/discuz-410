@@ -105,6 +105,7 @@ $lang = array
 	'install_abort' => '由于您目录属性或服务器配置原因, 无法继续安装 Discuz!, 请仔细阅读安装说明.',
 	'install_process' => '您的服务器可以安装和使用 Discuz!, 请进入下一步安装.',
 	'install_succeed' => '恭喜您，Discuz! 安装成功！',
+	'install_delete_note' => '安全提示：安装已成功，请立即删除论坛根目录下的 install.php 文件，以免他人重新安装并清空数据！',
 	'goto_forum' => '点击这里进入论坛',
 
 	'init_credits_karma' => '威望',
